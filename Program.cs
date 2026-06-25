@@ -274,14 +274,17 @@ static void RunVariant(int n)
             }
         case 19:
             {
-                var s = new Variant19_BikeRentalBad();
-                var r = new Variant19_Rental
-                {
-                    B = new Variant19_Bike { N = "B-1", Type = "mountain" },
-                    Start = DateTime.Now.AddHours(-2),
-                    End = DateTime.Now
-                };
-                Console.WriteLine($"Price: {s.Return(r, DateTime.Now)}");
+                var s = new Variant19_BikeRentalFixed();
+
+                var r = new Rental(
+                    new Bike("B-2", BikeType.Mountain),
+                    DateTime.Now.AddHours(-2),
+                    DateTime.Now
+                );
+
+                decimal price = s.CalculateReturnPrice(r, DateTime.Now);
+
+                Console.WriteLine($"Price: {price:C}");
                 break;
             }
         case 20:
